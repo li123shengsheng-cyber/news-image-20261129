@@ -346,8 +346,8 @@ def panel(c, x, y, w, h, kicker, headline, body, pict, accent):
     c.rect(x, y + h - 6, w, 6, accent)
     c.draw_text(x + 18, y + 16, kicker, 2, accent)
     hy = y + 44
-    hy = c.draw_wrapped(x + 18, hy, headline, 3, INK, w - 36, 30)
-    pict(c, x + 18, y + h - 128, 10)
+    hy = c.draw_wrapped(x + 18, hy, headline, 3, INK, w - 28, 30)
+    pict(c, x + 18, y + h - 138, 11)
     bx = x + 150
     c.draw_wrapped(bx, y + h - 122, body, 2, INK, w - 150 - 18, 18)
 
@@ -374,8 +374,13 @@ def build():
                    "SNAP GENERAL ELECTION: 38.7 MILLION VOTERS CHOOSE 350 SEATS. "
                    "POLLS PUT THE CONSERVATIVE PEOPLE'S PARTY AHEAD AS SPAIN "
                    "DECIDES ITS NEXT GOVERNMENT.", 2, INK, 620, 20)
-    pict_ballot(c, 760, 216, 14)
-    c.draw_text(700, 420, "POLLS 09:00-20:00 CET", 2, GREY)
+    pict_ballot(c, 760, 216, 16)
+    # Key-numbers strip along the bottom of the lead panel, so the space
+    # under the body copy carries the election's figures at a glance.
+    c.hline(48, 410, 928, RED)
+    c.draw_text(48, 424,
+                "38.7 MILLION VOTERS - 350 SEATS - POLLS 09:00-20:00 CET",
+                2, RED)
     # 2 x 2 grid of further stories.
     gy = 468
     gh = 218
